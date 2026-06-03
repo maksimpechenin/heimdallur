@@ -17,9 +17,10 @@ def _build_parser() -> argparse.ArgumentParser:
         description="Keep the machine awake while long tasks or agents run.",
         epilog=(
             "Examples:\n"
-            "  heimdallur                 keep awake until Ctrl+C\n"
-            "  heimdallur -- make build   keep awake while the command runs\n"
-            "  heimdallur -w 12345        keep awake while PID 12345 is alive\n"
+            "  heimdallur                   keep awake until Ctrl+C\n"
+            "  heimdallur -- make build     keep awake while the command runs\n"
+            "  heimdallur -w 12345          keep awake while PID 12345 is alive\n"
+            "  heimdallur --install-hooks   auto-start on every Cursor agent session\n"
         ),
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
@@ -43,6 +44,21 @@ def _build_parser() -> argparse.ArgumentParser:
         help="keep awake only while this PID is alive",
     )
     parser.add_argument(
+        "--install-hooks",
+        action="store_true",
+        help="install Cursor user-level hooks for automatic activation",
+    )
+    parser.add_argument(
+        "--uninstall-hooks",
+        action="store_true",
+        help="remove previously installed Cursor hooks",
+    )
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="with --install-hooks: overwrite existing heimdallur hook entries",
+    )
+    parser.add_argument(
         "command",
         nargs=argparse.REMAINDER,
         help="optional `-- <command>`: keep awake only while it runs",
@@ -53,6 +69,22 @@ def _build_parser() -> argparse.ArgumentParser:
 def main(argv: Optional[Sequence[str]] = None) -> int:
     parser = _build_parser()
     args = parser.parse_args(argv)
+
+    if args.install_hooks:
+        from .hooks import install_hooks
+
+        try:
+            install_hooks(force=args.force)
+        except RuntimeError as exc:
+            print("heimdallur: %s" % exc, file=sys.stderr)
+            return 1
+        return 0
+
+    if args.uninstall_hooks:
+        from .hooks import uninstall_hooks
+
+        uninstall_hooks()
+        return 0
 
     command: List[str] = list(args.command)
     if command and command[0] == "--":

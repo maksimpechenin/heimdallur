@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "heimdallur"
-version = "0.1.1"
+version = "0.2.0"
 description = "Keep your machine awake while long tasks or agents run."
 readme = "README.md"
 requires-python = ">=3.9"
@@ -35,3 +35,6 @@ heimdallur = "heimdallur.cli:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/heimdallur"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

@@ -43,6 +43,30 @@ Flags:
 - `-d`, `--display` — also keep the display awake.
 - `--lid` — prevent sleep even with the lid closed.
 
+## Auto-mode (Cursor Hooks)
+
+Install once and heimdallur will start automatically at the beginning of every
+Cursor agent session — no skill trigger needed:
+
+```bash
+pip install heimdallur
+heimdallur --install-hooks
+```
+
+This writes a `sessionStart` hook entry into `~/.cursor/hooks.json` (merging
+into any existing config without touching other hooks) and places the companion
+script at `~/.cursor/hooks/heimdallur-session.sh`.
+
+To remove the hooks:
+
+```bash
+heimdallur --uninstall-hooks
+```
+
+> **Note:** `--install-hooks` modifies `~/.cursor/hooks.json` at the user
+> level (not project level). If Cursor is not installed, the command will
+> exit with an error.
+
 ## ⚠️ Warning about `--lid`
 
 On macOS `--lid` runs `sudo pmset -a disablesleep 1`, which means the system
