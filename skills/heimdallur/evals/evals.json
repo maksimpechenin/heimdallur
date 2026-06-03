@@ -1,0 +1,36 @@
+{
+  "evals": [
+    {
+      "prompt": "Ноут засыпает когда агент работает — не давай системе уснуть пока идёт задача.",
+      "expected_skill": "heimdallur"
+    },
+    {
+      "prompt": "Не давай машине уснуть пока агент выполняет долгую задачу.",
+      "expected_skill": "heimdallur"
+    },
+    {
+      "prompt": "Prevent the system from sleeping while the agent is running.",
+      "expected_skill": "heimdallur"
+    },
+    {
+      "prompt": "Keep the machine awake during this long build.",
+      "expected_skill": "heimdallur"
+    },
+    {
+      "prompt": "My laptop keeps suspending when I close the lid and the agent stops mid-task.",
+      "expected_skill": "heimdallur"
+    },
+    {
+      "prompt": "Don't let the computer sleep while running this pipeline.",
+      "expected_skill": "heimdallur"
+    },
+    {
+      "prompt": "Агент останавливается когда закрываю крышку ноутбука — как это исправить?",
+      "expected_skill": "heimdallur"
+    },
+    {
+      "prompt": "Держи машину бодрой на время этого деплоя.",
+      "expected_skill": "heimdallur"
+    }
+  ]
+}
