@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "heimdallur"
-version = "0.1.0"
+version = "0.1.1"
 description = "Keep your machine awake while long tasks or agents run."
 readme = "README.md"
 requires-python = ">=3.9"

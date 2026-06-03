@@ -19,3 +19,6 @@ venv/
 .cursor/
 skills-lock.json
 stay_awake_plan.md
+
+# Environment variables
+.env
